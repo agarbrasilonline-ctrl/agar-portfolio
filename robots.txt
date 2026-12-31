@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agarbrasilonline-ctrl.github.io/agar-portfolio/sitemap.xml
