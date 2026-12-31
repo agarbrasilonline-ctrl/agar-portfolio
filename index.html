@@ -9,13 +9,20 @@
 :root{color-scheme:dark;--bg:#0b100d;--panel:#141c16;--panel2:#1a251d;--text:#e8f0e9;--muted:#a9bda9;--accent:#7bc47f;--gold:#d9b45b;--line:#2a3a2d}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1d2f20,var(--bg));color:var(--text);line-height:1.6}
 header,main,footer{max-width:1100px;margin:0 auto;padding:24px 20px}
-header{text-align:center;padding-top:64px}
+header{text-align:center;padding-top:64px;padding-bottom:8px}
 h1{font-size:clamp(2.2rem,6vw,4rem);margin:0 0 12px;letter-spacing:.5px}
 .sub{max-width:820px;margin:0 auto;color:var(--muted);font-size:1.12rem}
 .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 8px}
 .badge{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
 .badge b{color:var(--gold)}
-h2{font-size:1.9rem;margin:48px 0 16px;border-bottom:2px solid var(--line);padding-bottom:8px}
+nav.abas{position:sticky;top:0;z-index:10;background:rgba(11,16,13,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.abas .trilho{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav.abas button{flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav.abas button:hover{color:var(--text);border-color:var(--accent)}
+nav.abas button.ativa{background:var(--accent);color:#0b100d;border-color:var(--accent)}
+section.painel{display:none}
+section.painel.ativo{display:block}
+h2{font-size:1.9rem;margin:32px 0 16px;border-bottom:2px solid var(--line);padding-bottom:8px}
 h3.subsec{color:var(--accent);margin:28px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -31,7 +38,7 @@ ul.provas b{color:var(--text)}
 blockquote.impacto{margin:28px 0 8px;padding:24px 28px;background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;font-size:1.2rem;font-weight:600;line-height:1.55}
 a.btn{display:inline-block;background:var(--accent);color:#0b100d;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:999px;margin:8px 0}
 a{color:var(--accent)}
-footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:56px;padding-bottom:40px}
+footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:40px;padding-bottom:40px}
 </style>
 </head>
 <body>
@@ -47,16 +54,33 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);mar
 <span class="badge">Meta: <b>400</b> jogadores simultâneos</span>
 </div>
 </header>
+<nav class="abas" aria-label="Seções do portfólio">
+<div class="trilho" role="tablist">
+<button type="button" role="tab" data-aba="agar">O Agar</button>
+<button type="button" role="tab" data-aba="arquitetura">Arquitetura</button>
+<button type="button" role="tab" data-aba="trajetoria">Trajetória</button>
+<button type="button" role="tab" data-aba="filosofia">Filosofia</button>
+<button type="button" role="tab" data-aba="sem-engine">Sem engine</button>
+<button type="button" role="tab" data-aba="acompanhe">Acompanhe</button>
+</div>
+</nav>
 <main>
-<section>
+<section class="painel" id="agar">
 <h2>O mundo</h2>
 <div class="grid">
 <figure><img src="mapa-nucleo-8x8.jpg" alt="Mapa do núcleo jogável de 8×8 km do Agar MMORPG"><figcaption><b>Núcleo jogável 8×8 km</b>O coração do mundo, dividido em regiões com biomas, cidades e áreas de exploração.</figcaption></figure>
 <figure><img src="mapa-16x16.jpg" alt="Mapa completo de 16×16 km do Agar MMORPG"><figcaption><b>Mundo completo 16×16 km</b>O mapa inteiro: o núcleo jogável cercado pela reserva de expansão para o futuro do jogo.</figcaption></figure>
 <figure><img src="terreno-detalhe.jpg" alt="Detalhe do terreno do Agar MMORPG"><figcaption><b>Detalhe do terreno</b>Relevo, água e vegetação do terreno, validado por hash para garantir integridade entre cliente e servidor.</figcaption></figure>
 </div>
+<h2>O que já está provado</h2>
+<ul class="provas">
+<li><b>Pacote de terreno validado</b> — 90,4% da área caminhável conferida.</li>
+<li><b>Preview 3D</b> — cena com 44.854 props renderizada no navegador.</li>
+<li><b>Solver de colisão</b> — diagnóstico com 15.625 amostras de terreno.</li>
+<li><b>Velocidade canônica</b> — movimento de 6 m/s definido e validado no servidor.</li>
+</ul>
 </section>
-<section>
+<section class="painel" id="arquitetura">
 <h2>Arquitetura</h2>
 <div class="grid">
 <div class="card"><h3>Cliente 3D</h3><p>Three.js no navegador, com streaming por setores, splat de terreno, props, água, céu e minimapa.</p></div>
@@ -67,16 +91,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);mar
 <div class="card"><h3>Entrega</h3><p>Previews na Vercel a cada mudança e lançamento da Alfa em 15/01/2027.</p></div>
 </div>
 </section>
-<section>
-<h2>O que já está provado</h2>
-<ul class="provas">
-<li><b>Pacote de terreno validado</b> — 90,4% da área caminhável conferida.</li>
-<li><b>Preview 3D</b> — cena com 44.854 props renderizada no navegador.</li>
-<li><b>Solver de colisão</b> — diagnóstico com 15.625 amostras de terreno.</li>
-<li><b>Velocidade canônica</b> — movimento de 6 m/s definido e validado no servidor.</li>
-</ul>
-</section>
-<section>
+<section class="painel" id="trajetoria">
 <h2>Trajetória</h2>
 <p>Aos 10 anos, um dos primeiros MMORPGs que Liam jogou foi Eudemons — depois vieram Ragnarok, Mu e Cabal. No Eudemons, ele ficava pensando: “será que cada monstro é controlado por uma pessoa?” A curiosidade de entender como aquilo funcionava foi decisiva para ele começar a criar jogos, e desenvolve jogos desde então; vídeos no YouTube comprovam essa trajetória de desenvolvedor há alguns anos.</p>
 <p>Sou autista e trans. Minha maior dificuldade sempre foram as relações interpessoais, e treinei muito minhas habilidades de comunicação e interação — evoluí bastante.</p>
@@ -100,13 +115,13 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);mar
 <p>HTML/CSS, MySQL com LINQ/migrations, .NET/C# intermediário, JWT, Entity Framework, Clean Code, Scrum, Unity, VPS Linux/Windows, Node.js e Apache.</p>
 <p>Links: <a href="https://www.linkedin.com/in/liam-h%C3%A4rter-le%C3%A3o-12b4b4199">LinkedIn</a> · <a href="https://liamharter.github.io/website/">Portfólio antigo</a></p>
 </section>
-<section>
+<section class="painel" id="filosofia">
 <h2>Filosofia</h2>
 <p>Entendo os códigos e já editei muita coisa com ajuda de sites como o Stack Overflow, antes de existir IA. Desenvolver sozinho, do zero, um MMORPG desse tamanho, eu não conseguiria — e sempre tive medo de lucrar com meus jogos porque não tinha habilidade com segurança de servidores: não seria interessante ter um jogo hackeado e burlado.</p>
 <p>Nesse tempo aprendi muito sobre o que interessa aos jogadores e o que mantém um MMORPG vivo. Já pensei que tinha a ver só com a economia do jogo, mas tem a ver com segurança, conteúdo, contexto, história e principalmente engajamento.</p>
 <p>É por isso que o Agar nasce com servidor autoritativo, gates que só abrem com evidência e economia por último: segurança mantém a confiança, conteúdo dá motivo para voltar, contexto e história dão identidade, e engajamento transforma jogador em comunidade.</p>
 </section>
-<section>
+<section class="painel" id="sem-engine">
 <h2>Sem engine. Sem orçamento. Com IA.</h2>
 <p>O Agar está sendo desenvolvido por Liam e uma IA (Muse) sem nenhuma engine de jogos: cliente 3D próprio em Three.js, servidor autoritativo próprio em Cloudflare Workers/Durable Objects, colisão própria sobre dados verificados por hash e rede própria com AOI/deltas. Nada de Unity, Unreal ou Godot.</p>
 <h3 class="subsec">Cerca de 1 dia de trabalho coordenado (30–31/12/2026)</h3>
@@ -124,7 +139,7 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);mar
 </div>
 <blockquote class="impacto">Não é sobre substituir desenvolvedores. É sobre um desenvolvedor que sabe o que construir, dirigindo IAs para construir na velocidade que o projeto exige — com segurança, evidência e custo zero.</blockquote>
 </section>
-<section>
+<section class="painel" id="acompanhe">
 <h2>Acompanhe</h2>
 <p>Veja o desenvolvimento do Agar MMORPG no YouTube:</p>
 <p><a class="btn" href="https://www.youtube.com/@agar-mmo">youtube.com/@agar-mmo</a></p>
@@ -134,5 +149,31 @@ footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);mar
 <footer>
 <p>Portfólio público do Agar MMORPG. O código e os assets do jogo permanecem privados.</p>
 </footer>
+<script>
+(function () {
+  var botoes = document.querySelectorAll('nav.abas button[data-aba]');
+  var paineis = document.querySelectorAll('section.painel');
+  function mostrar(id, atualizarHash) {
+    var existe = document.getElementById(id);
+    if (!existe) { id = 'agar'; }
+    paineis.forEach(function (p) { p.classList.toggle('ativo', p.id === id); });
+    botoes.forEach(function (b) {
+      var ativa = b.getAttribute('data-aba') === id;
+      b.classList.toggle('ativa', ativa);
+      b.setAttribute('aria-selected', ativa ? 'true' : 'false');
+    });
+    if (atualizarHash && location.hash !== '#' + id) {
+      history.replaceState(null, '', '#' + id);
+    }
+  }
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () { mostrar(b.getAttribute('data-aba'), true); });
+  });
+  window.addEventListener('hashchange', function () {
+    mostrar(location.hash.replace('#', ''), false);
+  });
+  mostrar(location.hash.replace('#', '') || 'agar', false);
+})();
+</script>
 </body>
 </html>
